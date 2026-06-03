@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Apply Leave</title>
+
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: Arial, sans-serif;
+}
+
+body {
+	display: flex;
+	background: #f4f5f7;
+	min-height: 100vh;
+	height: 100vh;
+	overflow-y: hidden;
+}
+
+/* SIDEBAR */
+.sidebar {
+	width: 240px;
+	min-height: 100vh;
+	background: #16233b;
+	color: white;
+	padding: 25px 20px;
+	position: fixed;
+	left: 0;
+	top: 0;
+}
+
+.sidebar h1 {
+	margin-bottom: 40px;
+	font-size: 34px;
+}
+
+.sidebar a {
+	display: block;
+	color: white;
+	text-decoration: none;
+	padding: 14px 0;
+	font-size: 18px;
+	transition: 0.3s;
+}
+
+.sidebar a i {
+	margin-right: 12px;
+}
+
+.sidebar a:hover {
+	padding-left: 8px;
+	color: #d1d1d1;
+}
+
+/* MAIN */
+.main {
+	margin-left: 240px;
+	width: calc(100% - 240px);
+	padding: 25px;
+}
+
+/* TOPBAR */
+.topbar {
+	background: white;
+	padding: 20px 30px;
+	border-radius: 12px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.topbar h2 {
+	font-size: 28px;
+	color: #111827;
+}
+
+.topbar h3 {
+	font-size: 18px;
+	font-weight: normal;
+	color: #555;
+}
+
+/* FORM SECTION */
+.form-section {
+	background: white;
+	margin-top: 20px;
+	padding: 30px;
+	border-radius: 12px;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+	max-width: 850px;
+}
+
+.form-section h2 {
+	font-size: 32px;
+	margin-bottom: 25px;
+	color: #111827;
+}
+
+/* FORM */
+.form-group {
+	margin-bottom: 10px;
+}
+
+label {
+	display: block;
+	margin-bottom: 8px;
+	font-size: 17px;
+	font-weight: bold;
+	color: #333;
+}
+
+input, select, textarea {
+	width: 100%;
+	padding: 13px;
+	border: 1px solid #ccc;
+	border-radius: 8px;
+	font-size: 15px;
+	outline: none;
+	transition: 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+	border-color: #16233b;
+	box-shadow: 0 0 5px rgba(22, 35, 59, 0.2);
+}
+
+textarea {
+	height: 120px;
+	resize: none;
+}
+
+.row {
+	display: flex;
+	gap: 20px;
+}
+
+.row .form-group {
+	flex: 1;
+}
+
+/* BUTTON */
+button {
+	background: #16233b;
+	color: white;
+	padding: 14px 28px;
+	border: none;
+	border-radius: 8px;
+	font-size: 17px;
+	cursor: pointer;
+	transition: 0.3s;
+}
+
+button:hover {
+	background: #0f1727;
+	transform: translateY(-2px);
+}
+
+button i {
+	margin-right: 8px;
+}
+
+/* RESPONSIVE */
+@media ( max-width : 768px) {
+	body {
+		flex-direction: column;
+	}
+	.sidebar {
+		width: 100%;
+		min-height: auto;
+		position: relative;
+	}
+	.main {
+		margin-left: 0;
+		width: 100%;
+		padding: 15px;
+	}
+	.topbar {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.row {
+		flex-direction: column;
+	}
+	.form-section {
+		max-width: 100%;
+	}
+}
+</style>
+
+</head>
+
+<body>
+
+	<!-- SIDEBAR -->
+
+	<div class="sidebar">
+
+		<h1>Employee</h1>
+
+		<a href="emp.html"> <i class="fa-solid fa-gauge"></i> Dashboard
+		</a>
+		 <a href="viewLeaveserv"> <i class="fa-solid fa-eye"></i> View
+			Leaves
+		</a> <a href="logout.html"> <i class="fa-solid fa-right-from-bracket"></i>
+			Logout
+		</a>
+
+	</div>
+
+	<!-- MAIN -->
+
+	<div class="main">
+
+		<!-- TOPBAR -->
+
+		<div class="topbar">
+
+			<h2>Apply Leave</h2>
+
+			<!-- <h3>Welcome Employee</h3> -->
+
+		</div>
+
+		<!-- FORM SECTION -->
+
+		<div class="form-section">
+
+			<h2>Leave Application Form</h2>
+
+			<form action="applyleave" method="post">
+
+				<div class="form-group">
+
+					<label>Leave Type</label> <select name="leaveType" required>
+
+						<option value="">Select Leave Type</option>
+
+						<option value="Sick Leave">Sick Leave</option>
+
+						<option value="Casual Leave">Casual Leave</option>
+
+						<option value="Vacation">Vacation</option>
+
+						<option value="Emergency Leave">Emergency Leave</option>
+
+						<option value="Paid Leave">Paid Leave</option>
+
+					</select>
+
+
+				</div>
+				<!-- <input type="hidden" name="userId" value="<%= session.getAttribute("userId") %> -->
+
+
+				<!-- <div class="row">
+
+					<div class="form-group">
+
+						<label>From Date</label> <input type="date" name="fromDate"
+							required>
+
+					</div>
+
+					<div class="form-group">
+
+						<label>To Date</label> <input type="date" name="toDate" required>
+
+					</div>
+
+				</div> -->
+				<div class="row">
+
+	<div class="form-group">
+
+		<label>From Date</label>
+
+		<input type="date"
+			   name="fromDate"
+			   id="fromDate"
+			   required>
+
+	</div>
+
+	<div class="form-group">
+
+		<label>To Date</label>
+
+		<input type="date"
+			   name="toDate"
+			   id="toDate"
+			   required>
+
+	</div>
+
+</div>
+
+				<div class="form-group">
+
+					<label>Reason</label>
+
+					<textarea name="reason" placeholder="Enter Leave Reason" required></textarea>
+
+				</div>
+
+				<button type="submit">
+
+					<i class="fa-solid fa-paper-plane"></i> Apply Leave
+
+				</button>
+
+			</form>
+
+		</div>
+
+	</div>
+	<script>
+
+	let today = new Date().toISOString().split("T")[0];
+
+	// Disable past dates
+	document.getElementById("fromDate").setAttribute("min", today);
+
+	document.getElementById("toDate").setAttribute("min", today);
+
+	// To Date should always be after From Date
+	document.getElementById("fromDate").addEventListener("change", function() {
+
+		let fromDate = this.value;
+
+		document.getElementById("toDate").setAttribute("min", fromDate);
+
+	});
+
+</script>
+
+</body>
+
+</html>

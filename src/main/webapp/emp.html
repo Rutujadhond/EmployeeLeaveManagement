@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+	content="width=device-width, initial-scale=1.0">
+
+<title>Employee Dashboard</title>
+
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: Arial, sans-serif;
+}
+
+body {
+	display: flex;
+	background: #eef2f7;
+	min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+	width: 260px;
+	min-height: 100vh;
+	background: linear-gradient(to bottom, #16233b, #0f172a);
+	color: white;
+	padding: 30px 20px;
+	position: fixed;
+	left: 0;
+	top: 0;
+}
+
+.sidebar h1 {
+	margin-bottom: 40px;
+	font-size: 38px;
+	text-align: center;
+	letter-spacing: 1px;
+	color:white;
+}
+
+.sidebar a {
+	display: block;
+	color: white;
+	text-decoration: none;
+	padding: 16px 18px;
+	margin-bottom: 12px;
+	font-size: 17px;
+	border-radius: 10px;
+	transition: 0.3s;
+}
+
+.sidebar a i {
+	margin-right: 12px;
+}
+
+.sidebar a:hover {
+	background: rgba(255, 255, 255, 0.1);
+	padding-left: 24px;
+}
+
+/* MAIN */
+
+.main {
+	margin-left: 260px;
+	width: calc(100% - 260px);
+	padding: 30px;
+}
+
+/* TOPBAR */
+
+.topbar {
+	background: white;
+	padding: 25px 30px;
+	border-radius: 18px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.topbar h2 {
+	font-size: 36px;
+	color: #16233b;
+}
+
+.topbar h3 {
+	font-weight: normal;
+	color: gray;
+	font-size: 18px;
+}
+.profile {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+}
+
+.profile img {
+	width: 55px;
+	height: 55px;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 3px solid #2563eb;
+}
+.profile-text p {
+	margin: 0;
+	font-size: 14px;
+	color: gray;
+}
+ 
+
+.cards {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 25px;
+	margin-top: 20px;
+}
+
+.card {
+	background: white;
+	padding: 30px;
+	border-radius: 18px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+	transition: 0.3s;
+}
+
+.card:hover {
+	transform: translateY(-5px);
+}
+
+.card h3 {
+	color: #6b7280;
+	margin-bottom: 15px;
+	font-size: 22px;
+}
+
+.card h1 {
+	font-size: 50px;
+	color: #16233b;
+} 
+/* TABLE SECTION */
+ */ */
+.table-section {
+	background: white;
+	margin-top: 20px;
+	padding: 30px;
+	border-radius: 18px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.table-section h2 {
+	font-size: 32px;
+	margin-bottom: 25px;
+	color: #16233b;
+}
+
+/* TABLE */
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	overflow: hidden;
+	border-radius: 12px;
+}
+
+table th {
+	background: #16233b;
+	color: white;
+	padding: 18px;
+	text-align: left;
+	font-size: 16px;
+}
+
+table td {
+	padding: 16px;
+	border-bottom: 1px solid #e5e7eb;
+	font-size: 15px;
+	color: #374151;
+}
+
+table tr:hover {
+	background: #f9fafb;
+}
+
+/* STATUS */
+
+.status {
+	font-weight: bold;
+	padding: 6px 14px;
+	border-radius: 20px;
+	font-size: 14px;
+	display: inline-block;
+}
+
+.pending {
+	background: #fef3c7;
+	color: #92400e;
+}
+
+.approved {
+	background: #dcfce7;
+	color: #166534;
+}
+
+.rejected {
+	background: #fee2e2;
+	color: #991b1b;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+
+	.cards {
+		grid-template-columns: 1fr;
+	}
+
+	.sidebar {
+		width: 220px;
+	}
+
+	.main {
+		margin-left: 220px;
+		width: calc(100% - 220px);
+	}
+}
+</style>
+
+</head>
+
+<body>
+
+	<!-- SIDEBAR -->
+
+	<div class="sidebar text-white">
+
+		<h1 class="text-white">Employee</h1>
+
+		<a href="#">
+
+			<i class="fa-solid fa-gauge"></i>
+			Dashboard
+
+		</a>
+
+		<a href="applyLeave.html">
+
+			<i class="fa-solid fa-file-circle-plus"></i>
+			Apply Leave
+
+		</a>
+
+		<a href="viewLeaveserv">
+
+			<i class="fa-solid fa-eye"></i>
+			View Leave
+
+		</a>
+
+		<a href="logoutServ">
+
+			<i class="fa-solid fa-right-from-bracket"></i>
+			Logout
+
+		</a>
+
+	</div>
+
+	<!-- MAIN -->
+
+	<div class="main">
+
+		<!-- TOPBAR -->
+
+		<div class="topbar">
+
+			<h2>Employee Dashboard</h2>
+
+			<div class="profile">
+
+			<img
+				src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+
+			<div class="profile-text">
+				<h5>Welcome Employee</h5>
+				<p>Software Developer</p>
+			</div>
+
+		</div>
+
+
+		</div>
+
+
+		<div class="cards">
+
+			<div class="card">
+
+				<h3>Total Leaves</h3>
+
+				<h1 id="total">0</h1>
+
+			</div>
+
+			<div class="card">
+
+				<h3>Pending Leaves</h3>
+
+				<h1 id="pending">0</h1>
+
+			</div>
+
+			<div class="card">
+
+				<h3>Approved Leaves</h3>
+
+				<h1 id="approved">0</h1>
+
+			</div>
+
+		</div>
+ 
+		
+	</div>
+
+	
+    <script>
+
+	// Dashboard Count Fetch
+
+	fetch("empController")
+
+	.then(response => response.json())
+
+	.then(data => {
+
+		document.getElementById("total").innerHTML = data.total;
+
+		document.getElementById("pending").innerHTML = data.pending;
+
+		document.getElementById("approved").innerHTML = data.approved;
+
+	})
+
+	.catch(error => console.log(error));
+
+
+
+	// Leave Table Fetch
+
+	fetch("viewLeaveserv")
+
+	.then(response => response.text())
+
+	.then(data => {
+
+		document.getElementById("tableData").innerHTML = data;
+
+	})
+
+	.catch(error => console.log(error));
+
+</script>
+
+</body>
+
+</html>

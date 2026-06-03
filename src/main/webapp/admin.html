@@ -1,0 +1,264 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            width: 100%;
+            background: black;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 40px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logout-btn {
+            background: white;
+            color: black;
+            padding: 8px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #ddd;
+        }
+
+        /* ================= MAIN CONTENT ================= */
+
+        .container {
+            text-align: center;
+            margin-top: 60px;
+            padding: 20px;
+        }
+
+        .container h1 {
+            font-size: 42px;
+            color: black;
+            margin-bottom: 50px;
+        }
+
+        /* ================= CARDS ================= */
+
+       .card-wrapper {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    padding: 20px;
+    max-width: 1300px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    padding: 40px 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: 0.3s;
+}
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card i {
+            font-size: 55px;
+            color: black;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .card p {
+            color: #777;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        /* ================= BUTTON ================= */
+
+        .card button {
+            background: black;
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .card button:hover {
+            background: #333;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width:700px) {
+
+            .container h1 {
+                font-size: 30px;
+            }
+
+            .navbar {
+                padding: 15px 20px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+        }
+        @media (max-width: 1100px) {
+    .card-wrapper {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .card-wrapper {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <div class="navbar">
+
+        <div class="logo">
+            <i class="fa-solid fa-user-shield"></i>
+            Admin Dashboard
+        </div>
+
+        <a href="logoutServ" class="logout-btn">
+            Logout
+        </a>
+
+    </div>
+
+    <!-- ================= MAIN SECTION ================= -->
+
+    <div class="container">
+
+        <h1>Welcome Admin</h1>
+
+        <div class="card-wrapper">
+
+            <!-- Manage Leaves -->
+            <div class="card">
+
+                <i class="fa-solid fa-calendar-check"></i>
+
+                <h2>Manage Leaves</h2>
+
+                <p>
+                    Approve or reject employee leave requests
+                </p>
+
+                <a href="managerecordserv">
+                    <button>Manage</button>
+                </a>
+
+            </div>
+
+            <!-- Search Records -->
+            <div class="card">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <h2>Search Records</h2>
+
+                <p>
+                    Search employee leave records easily
+                </p>
+
+                <a href="search">
+                    <button>Search</button>
+                </a>
+
+            </div>
+
+            <!-- Employee Dashboard -->
+            <div class="card">
+
+                <i class="fa-solid fa-users"></i>
+
+                <h2> View Employee </h2>
+
+                <p>
+                    Open  view employee and activities
+                </p>
+
+                <a href="empview">
+                    <button>Open</button>
+                </a>
+
+            </div>
+
+            <!-- Pending Leaves -->
+            <div class="card">
+
+                <i class="fa-solid fa-clock"></i>
+
+                <h2>Pending Leaves</h2>
+
+                <p>
+                    View all pending leave requests
+                </p>
+
+                <a href="pending">
+                    <button>View</button>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
